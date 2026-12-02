@@ -465,7 +465,7 @@ Output helpers do not choose an exit code or terminate execution. In particular,
 | Constant | Code | Meaning |
 |---|---|---|
 | `BaseCommand::SUCCESS` | `0` | Successful execution, listing, or help. |
-| `BaseCommand::FAILURE` | `1` | Runtime or operational failure. Uncaught exceptions and handled shutdown fatals also terminate with `1`. |
+| `BaseCommand::FAILURE` | `1` | Runtime or operational failure. Uncaught exceptions also terminate with `1`; a fatal error ends the process with PHP's status `255` instead, see [Error handling](#error-handling). |
 | `BaseCommand::USAGE` | `2` | Invalid command-line input. Runner also returns `2` for an unknown command. |
 
 Parse errors print a diagnostic and usage text to stderr. Invalid command definitions and missing command classes throw exceptions rather than being treated as user input errors.
